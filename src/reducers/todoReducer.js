@@ -31,7 +31,6 @@ export const initialTodoState = {
 }
 
 export function todoReducer(state, action) {
-  console.log('Dispatched action:', action.type, action.payload);
   switch(action.type) {
     // initial fetch
     case TODO_ACTIONS.FETCH_START:
