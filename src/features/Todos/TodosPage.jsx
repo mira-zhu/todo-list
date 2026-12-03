@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer } from 'react';
+import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useDebounce } from '../../hooks/useDebounce.jsx';
 import {
   TODO_ACTIONS,
@@ -11,7 +12,9 @@ import FilterInput from '../../shared/FilterInput.jsx';
 import SortBy from '../../shared/SortBy.jsx';
 
   
-function TodosPage({ token }) {
+function TodosPage() {
+  const { token } = useAuth();
+
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
   const {
     todoList,
