@@ -1,14 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import { useNavigate, useLocation } from 'react-router';
 import TextInputWithLabel from '../shared/TextInputWithLabel.jsx';
 
-function Logon() {
-  const { login } = useAuth();
+function LoginPage() {
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");  
   const [authError, setAuthError] = useState("");
   const [isLoggingOn, setIsLoggingOn] = useState(false);
+
+  const from = location.state?.from?.pathname || "/todos";
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate(from, { replace: true});
+    }
+  }, [isAuthenticated, navigate, from]);
 
   async function handleSubmit (event) {
     event.preventDefault();
@@ -46,4 +57,4 @@ function Logon() {
   )
 }
 
-export default Logon;
+export default LoginPage;
