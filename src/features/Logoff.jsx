@@ -31,7 +31,7 @@ function Logoff() {
       >
         { isLoggingOff ? "Logging off..." : "Log off"}
       </button>
-      { error && {error}}
+      { error && <p>{error}</p>}
     </>
   )
 }
