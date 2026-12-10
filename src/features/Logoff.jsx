@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 
 function Logoff() {
-  const { logout, token } = useAuth();
+  const { token, logout } = useAuth();
   const navigate = useNavigate();
  
   const [error, setError] = useState("");
