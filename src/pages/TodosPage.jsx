@@ -104,7 +104,7 @@ function TodosPage() {
           });
         }
       } catch(error) {
-        if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc') {
+        if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'asc') {
           dispatch({
             type: TODO_ACTIONS.FETCH_ERROR,
             payload: {
