@@ -60,7 +60,7 @@ function ProfilePage() {
       <h2>User: {email}</h2>
       <p>Total: {todoStats.total}</p>
       {
-        todoStats.total &&
+        todoStats.total > 0 &&
         <>
           <p>Completed: {todoStats.completed} ({(todoStats.completed / todoStats.total * 100).toFixed(1)}%)</p>
           <p>Active: {todoStats.active} ({(todoStats.active / todoStats.total * 100).toFixed(1)}%)</p>
