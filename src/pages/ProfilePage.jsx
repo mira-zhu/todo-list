@@ -38,7 +38,6 @@ function ProfilePage() {
         const todos = await response.json();
 
         // Calculate statistics
-        console.log(todos.tasks)
         const total = todos.tasks.length;
         const completed = todos.tasks.filter((todo) => todo.isCompleted).length;
         const active = total - completed;
