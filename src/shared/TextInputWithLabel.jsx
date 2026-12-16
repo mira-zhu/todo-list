@@ -8,7 +8,12 @@ function TextInputWithLabel ({
 }) {
   return (
     <>
-      <label htmlFor={elementId}>{labelText}</label>
+      <label
+        htmlFor={elementId}
+        className="mr-2"
+      >
+        {labelText}
+      </label>
       <input
           type="text"
           id={elementId}
@@ -16,6 +21,7 @@ function TextInputWithLabel ({
           value={value}
           onChange={onChange}
           required={isRequired}
+          className="input w-60"
       >
       </input>
     </>

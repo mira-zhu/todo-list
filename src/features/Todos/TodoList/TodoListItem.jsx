@@ -33,6 +33,7 @@ function TodoListItem ({todo, onCompleteTodo, onUpdateTodo}) {
             <button
               type="button"
               onClick={() => cancelEdit()}
+              className="btn btn-outline"
             >
               Cancel
             </button>
@@ -40,19 +41,21 @@ function TodoListItem ({todo, onCompleteTodo, onUpdateTodo}) {
               type="button"
               disabled={!isValidTodoTitle(workingTitle)}
               onClick={(event) => handleUpdate(event)}
+              className="btn btn-outline"
             >
               Update
             </button>
           </>
         ) : (
-            <>
+            <div className="space-x-2">
               <input
                 type="checkbox"
+                className="accent-black"
                 checked={todo.isCompleted}
                 onChange={() => onCompleteTodo(todo.id)}
               />
               <span onClick={() => startEditing()}>{todo.title}</span>
-            </>
+            </div>
           )}
       </form>
     </li>

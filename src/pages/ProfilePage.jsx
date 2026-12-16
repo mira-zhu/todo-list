@@ -57,13 +57,13 @@ function ProfilePage() {
     <>
       { isLoading && "Loading..."}
       {error && <p>{error}</p>}
-      <h2>User: {email}</h2>
-      <p>Total: {todoStats.total}</p>
+      <p><strong>User:</strong> {email}</p>
+      <p><strong>Total:</strong> {todoStats.total}</p>
       {
         todoStats.total > 0 &&
         <>
-          <p>Completed: {todoStats.completed} ({(todoStats.completed / todoStats.total * 100).toFixed(1)}%)</p>
-          <p>Active: {todoStats.active} ({(todoStats.active / todoStats.total * 100).toFixed(1)}%)</p>
+          <p><strong>Completed:</strong> {todoStats.completed} ({(todoStats.completed / todoStats.total * 100).toFixed(1)}%)</p>
+          <p><strong>Active:</strong> {todoStats.active} ({(todoStats.active / todoStats.total * 100).toFixed(1)}%)</p>
         </>
       }
       

@@ -282,7 +282,7 @@ function TodosPage() {
 
   return (
     <>
-      <div>
+      <div className="space-x-2 space-y-1 mb-4">
         { isTodoListLoading && <p>Loading...</p> }
         { error && 
           <div>
@@ -290,6 +290,7 @@ function TodosPage() {
             <button
               type="button"
               onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
+              className="btn btn-outline"
             >
               Clear Error
             </button>
@@ -301,12 +302,14 @@ function TodosPage() {
             <button
               type="button"
               onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })}
+              className="btn btn-outline"
             >
               Clear Error
             </button>
             <button
               type="button"
               onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
+              className="btn btn-outline"
             >
               Reset Filters
             </button>
@@ -334,31 +337,32 @@ function TodosPage() {
         <StatusFilter />
         <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
         <TodoForm onAddTodo={addTodo} />
-        <TodoList 
-          todoList={todoList}
-          onCompleteTodo={completeTodo}
-          onUpdateTodo={updateTodo}
-          dataVersion={dataVersion}
-          statusFilter={statusFilter}
-        />
       </div>
-      <div>
+      <TodoList 
+        todoList={todoList}
+        onCompleteTodo={completeTodo}
+        onUpdateTodo={updateTodo}
+        dataVersion={dataVersion}
+        statusFilter={statusFilter}
+      />
+      <div className="mt-4 mb-4">
         <button
           type="button"
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 1}
+          className="btn"
         >
           Back
         </button>
-        <span>Page {page}</span>
+        <button
+          type="button"
+          onClick={() => handlePageChange(page + 1)}
+          className="btn"
+        >
+          Next
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => handlePageChange(page + 1)}
-        disabled={error}
-      >
-        Next
-      </button>
+      <p>Page {page}</p>
     </>
   )
 }

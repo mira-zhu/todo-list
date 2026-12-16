@@ -1,6 +1,6 @@
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
-    <div>
+    <div className="space-x-2">
       <label htmlFor="filterInput">Search todos:</label>
       <input
         id="filterInput"
@@ -8,6 +8,7 @@ function FilterInput({ filterTerm, onFilterChange }) {
         value={filterTerm}
         onChange={(event) => onFilterChange(event.target.value)}
         placeholder="Search by title..."
+        className="input w-60"
       ></input>
     </div>
   )
