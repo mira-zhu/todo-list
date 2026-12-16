@@ -30,7 +30,7 @@ function Logoff() {
         disabled={isLoggingOff}
         className="btn btn-outline"
       >
-        { isLoggingOff ? "Logging off..." : "Log off"}
+        { isLoggingOff ? "Logging Off..." : "Log Off"}
       </button>
       { error && <p>{error}</p>}
     </>
