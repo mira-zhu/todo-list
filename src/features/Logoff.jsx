@@ -28,6 +28,7 @@ function Logoff() {
       <button
         onClick={handleLogoff}
         disabled={isLoggingOff}
+        className="btn btn-outline"
       >
         { isLoggingOff ? "Logging off..." : "Log off"}
       </button>

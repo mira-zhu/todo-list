@@ -24,12 +24,13 @@ function StatusFilter() {
   }
 
   return (
-    <div>
-      <label htmlFor="statusFilter"></label>
+    <div className="inline-block space-x-2">
+      <label htmlFor="statusFilter">Status:</label>
       <select
         id="statusFilter"
         value={currentStatus}
         onChange={e => handleStatusChange(e.target.value)}
+        className="select w-40"
       >
         <option value='all'>All Todos</option>
         <option value='active'>Active Todos</option>

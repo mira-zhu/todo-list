@@ -22,7 +22,7 @@ function TodoForm({ onAddTodo }) {
      <form onSubmit={handleAddTodo}>
       <TextInputWithLabel
         elementId="todoTitle"
-        labelText="Todo"
+        labelText="Todo:"
         ref={inputRef}
         value={workingTodoTitle}
         onChange={(event) => setWorkingTodoTitle(event.target.value)}
@@ -30,6 +30,7 @@ function TodoForm({ onAddTodo }) {
       <button 
         type="submit"
         disabled={!isValidTodoTitle(workingTodoTitle)}
+        className="btn btn-outline"
       >
         Add Todo
       </button>

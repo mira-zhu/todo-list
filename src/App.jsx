@@ -11,7 +11,7 @@ import Header from './shared/Header.jsx';
 
 function App() {
   return (
-    <>
+    < div className="p-8">
       <Header/>
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -35,7 +35,7 @@ function App() {
         />
         <Route path="*" element={<NotFoundPage />}/>
       </Routes> 
-    </>
+    </div>
   );
 }
 

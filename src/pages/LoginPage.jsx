@@ -33,26 +33,33 @@ function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}> 
+    <form onSubmit={handleSubmit} className="space-y-2"> 
       { authError && <p>Login error</p> }
-      <TextInputWithLabel
-        elementId="email"
-        labelText="Email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        isRequired={true}
-      />
-      <TextInputWithLabel
-        elementId="password"
-        labelText="Password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-        isRequired={true}
-      />
-      <button 
-        type="submit"
-        disabled={isLoggingOn}
-      >{isLoggingOn ? "Is Loading..." : "Log On" }</button>
+      <div>
+        <TextInputWithLabel
+          elementId="email"
+          labelText="Email:"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          isRequired={true}
+        />
+      </div>
+      <div>
+        <TextInputWithLabel
+          elementId="password"
+          labelText="Password:"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          isRequired={true}
+        />
+      </div>
+      <div>
+        <button 
+          type="submit"
+          disabled={isLoggingOn}
+          className="btn btn-outline"
+        >{isLoggingOn ? "Is Loading..." : "Log On" }</button>
+      </div>
     </form>
   )
 }
