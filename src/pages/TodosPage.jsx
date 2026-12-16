@@ -1,20 +1,22 @@
 import { useCallback, useEffect, useReducer } from 'react';
-import { useAuth } from '../../contexts/AuthContext.jsx';
-import { useDebounce } from '../../hooks/useDebounce.jsx';
+import { useSearchParams } from 'react-router';
+import { useAuth } from '../contexts/AuthContext.jsx';
+import { useDebounce } from '../hooks/useDebounce.jsx';
 import {
   TODO_ACTIONS,
   initialTodoState,
   todoReducer,
-} from '../../reducers/todoReducer.js';
-import TodoList from './TodoList/TodoList.jsx';
-import TodoForm from './TodoForm.jsx';
-import FilterInput from '../../shared/FilterInput.jsx';
-import SortBy from '../../shared/SortBy.jsx';
+} from '../reducers/todoReducer.js';
+import TodoList from '../features/Todos/TodoList/TodoList.jsx';
+import TodoForm from '../features/Todos/TodoForm.jsx';
+import FilterInput from '../shared/FilterInput.jsx';
+import SortBy from '../shared/SortBy.jsx';
+import StatusFilter from '../shared/StatusFilter.jsx';
 
   
 function TodosPage() {
   const { token } = useAuth();
-
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
   const {
     todoList,
@@ -28,6 +30,11 @@ function TodosPage() {
   } = state;
 
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
+  const statusFilter = searchParams.get('status') || 'all';
+  const pageParam = parseInt(searchParams.get('page') ?? '1', 10);
+  const limitParam = parseInt(searchParams.get('limit') ?? '99', 10);
+  const page = Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1;
+  const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99;
 
   function handleFilterChange(newTerm) {
     dispatch({
@@ -36,6 +43,14 @@ function TodosPage() {
         filterTerm: newTerm,
       }
     });
+  }
+
+  function handlePageChange(nextPage) {
+    const safePage = Math.max(1, nextPage);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("page", String(safePage));
+    nextParams.set("limit", String(limit));
+    setSearchParams(nextParams);
   }
 
   const invalidateCache = useCallback(() => {
@@ -49,14 +64,15 @@ function TodosPage() {
         const paramsObject = {
           sortBy,
           sortDirection,
-          limit: 100,
+          page: String(page),
+          limit: String(limit),
         };
         if (debouncedFilterTerm) {
           paramsObject.find = debouncedFilterTerm;
         }
         const params = new URLSearchParams(paramsObject);
 
-        const response = await fetch(`/api/tasks?${params}`, {
+        const response = await fetch(`/api/tasks?${params.toString()}`, {
           headers: {
             "X-CSRF-TOKEN": token,
           },
@@ -82,13 +98,13 @@ function TodosPage() {
           dispatch({
             type: TODO_ACTIONS.FETCH_ERROR,
             payload: {
-              message: `Error fetching todos: ${data?.message}`,
+              message: `Error fetching todos: No additional tasks found for the user.`,
               isFilterError: false,
             }
           });
         }
       } catch(error) {
-        if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc') {
+        if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'asc') {
           dispatch({
             type: TODO_ACTIONS.FETCH_ERROR,
             payload: {
@@ -112,7 +128,7 @@ function TodosPage() {
       fetchTodos(token);
     }
     
-  }, [token, sortBy, sortDirection, debouncedFilterTerm]);
+  }, [token, sortBy, sortDirection, debouncedFilterTerm, page, limit]);
 
   async function addTodo(todoTitle) {
     const newTodo = {
@@ -265,64 +281,85 @@ function TodosPage() {
   }
 
   return (
-    <div>
-      { isTodoListLoading && <p>Loading...</p> }
-      { error && 
-        <div>
-          <p>{error}</p> 
-          <button
-            type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
-          >
-            Clear Error
-          </button>
-        </div>
-      }
-      { filterError && 
-        <div>
-          <p>{filterError}</p> 
-          <button
-            type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })}
-          >
-            Clear Error
-          </button>
-          <button
-            type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
-          >
-            Reset Filters
-          </button>
-        </div>
-      }
-      <SortBy
-        sortBy={sortBy}
-        sortDirection={sortDirection}
-        onSortByChange={(newSortBy) =>
-        dispatch({
-          type: TODO_ACTIONS.SET_SORT,
-          payload: { 
-            sortBy: newSortBy,
-            sortDirection: sortDirection },
-        })}
-        onSortDirectionChange={(newSortDirection) =>
-        dispatch({
-          type: TODO_ACTIONS.SET_SORT,
-          payload: { 
-            sortBy: sortBy,
-            sortDirection: newSortDirection, 
-          },
-        })}
-      />
-      <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
-      <TodoForm onAddTodo={addTodo} />
-      <TodoList 
-        todoList={todoList}
-        onCompleteTodo={completeTodo}
-        onUpdateTodo={updateTodo}
-        dataVersion={dataVersion}
-      />
-    </div>
+    <>
+      <div>
+        { isTodoListLoading && <p>Loading...</p> }
+        { error && 
+          <div>
+            <p>{error}</p> 
+            <button
+              type="button"
+              onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
+            >
+              Clear Error
+            </button>
+          </div>
+        }
+        { filterError && 
+          <div>
+            <p>{filterError}</p> 
+            <button
+              type="button"
+              onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })}
+            >
+              Clear Error
+            </button>
+            <button
+              type="button"
+              onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
+            >
+              Reset Filters
+            </button>
+          </div>
+        }
+        <SortBy
+          sortBy={sortBy}
+          sortDirection={sortDirection}
+          onSortByChange={(newSortBy) =>
+          dispatch({
+            type: TODO_ACTIONS.SET_SORT,
+            payload: { 
+              sortBy: newSortBy,
+              sortDirection: sortDirection },
+          })}
+          onSortDirectionChange={(newSortDirection) =>
+          dispatch({
+            type: TODO_ACTIONS.SET_SORT,
+            payload: { 
+              sortBy: sortBy,
+              sortDirection: newSortDirection, 
+            },
+          })}
+        />
+        <StatusFilter />
+        <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
+        <TodoForm onAddTodo={addTodo} />
+        <TodoList 
+          todoList={todoList}
+          onCompleteTodo={completeTodo}
+          onUpdateTodo={updateTodo}
+          dataVersion={dataVersion}
+          statusFilter={statusFilter}
+        />
+      </div>
+      <div>
+        <button
+          type="button"
+          onClick={() => handlePageChange(page - 1)}
+          disabled={page === 1}
+        >
+          Back
+        </button>
+        <span>Page {page}</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => handlePageChange(page + 1)}
+        disabled={error}
+      >
+        Next
+      </button>
+    </>
   )
 }
 
