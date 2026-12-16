@@ -22,6 +22,7 @@ function TextInputWithLabel ({
           onChange={onChange}
           required={isRequired}
           className="input w-60"
+          maxLength={1000}
       >
       </input>
     </>
