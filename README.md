@@ -36,7 +36,6 @@ To build: `npm run build`
 ## Future Improvements 
 - Unit tests
 - PWA support
-- Delete todos
 
 ## License 
 MIT License 
