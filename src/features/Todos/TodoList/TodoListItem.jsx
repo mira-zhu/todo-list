@@ -2,7 +2,7 @@ import { useEditableTitle } from '../../../hooks/useEditableTitle.jsx';
 import { isValidTodoTitle } from '../../../utils/todoValidation.js';
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 
-function TodoListItem ({todo, onCompleteTodo, onUpdateTodo}) {
+function TodoListItem({todo, onCompleteTodo, onUpdateTodo, onDeleteTodo}) {
   const {
     isEditing,
     workingTitle,
@@ -44,6 +44,13 @@ function TodoListItem ({todo, onCompleteTodo, onUpdateTodo}) {
               className="btn btn-outline"
             >
               Update
+            </button>
+            <button
+              type="button"
+              onClick={() => onDeleteTodo(todo.id)}
+              className="btn btn-outline"
+            >
+              Delete
             </button>
           </>
         ) : (

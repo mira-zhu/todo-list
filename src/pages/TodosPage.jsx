@@ -280,6 +280,40 @@ function TodosPage() {
     }
   }
 
+  async function deleteTodo(id) {
+    for (const todo of todoList) {
+      if (todo.id === id) {
+        dispatch({
+          type: TODO_ACTIONS.DELETE_TODO_START,
+          payload: {
+            todo: todo,
+          }
+        })
+
+        try {
+          const response = await fetch(`/api/tasks/${id}`, {
+            method: "DELETE",
+            headers: { 
+              "Content-Type": "application/json",
+              "X-CSRF-TOKEN": token,
+            },
+            credentials: "include",
+          });
+          await response.json();
+          invalidateCache();
+        } catch(error) {
+          dispatch({
+            type: TODO_ACTIONS.DELETE_TODO_ERROR,
+            payload: {
+              message: `Failed to delete todo. ${error.message}`,
+              todo: todo,
+            }
+          })
+        }
+      } 
+    } 
+  }
+
   return (
     <>
       <div className="space-x-2 space-y-1 mb-4">
@@ -342,6 +376,7 @@ function TodosPage() {
         todoList={todoList}
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
+        onDeleteTodo={deleteTodo}
         dataVersion={dataVersion}
         statusFilter={statusFilter}
       />
